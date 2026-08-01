@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Big Family — English Story</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Baloo+2:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">📚 Wake Up<span>Generation</span></div>
+        <div class="header-right">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showView('story')">📖 Story</button>
+                <button class="nav-tab" onclick="showView('progress')">📊 Progress</button>
+            </div>
+            <div class="score-pill">⭐ <span id="score-hdr">0</span> pts</div>
+        </div>
+    </header>
+
+    <div class="app">
+
+        <!-- ===================== STORY VIEW ===================== -->
+        <div id="story-view" class="active">
+            <div class="chapter-badge" id="ch-badge">📖 Chapter 1</div>
+            <h1 class="story-title" id="pg-title">My Big Family</h1>
+            <p class="story-subtitle" id="pg-sub">Read the story and complete the task</p>
+            <div class="page-dots" id="page-dots"></div>
+            <div class="page-banner"><span id="pg-emoji">👨‍👩‍👧‍👦</span></div>
+            <div id="pg-content"></div>
+            <div class="story-nav">
+                <button class="btn-nav btn-nav-sec" id="btn-prev" onclick="prevPage()" disabled>← Back</button>
+                <span class="page-info" id="pg-info">Page 1 of 4</span>
+                <button class="btn-nav btn-nav-pri" id="btn-next" onclick="nextPage()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <div class="sidebar">
+            <div class="word-panel">
+                <div class="panel-label">Word Lookup</div>
+                <div id="word-content">
+                    <div class="word-empty">
+                        <span class="ei">👆</span>
+                        Tap any <strong style="color:var(--blue)">underlined word</strong> to see its meaning in
+                        Spanish!
+                    </div>
+                </div>
+                <button class="btn-save" id="btn-save" onclick="saveWord()">+ Save word</button>
+            </div>
+            <div class="vocab-section">
+                <div class="vocab-head">
+                    <div class="vocab-label">My Vocabulary</div>
+                    <div class="vocab-count" id="vocab-count">0</div>
+                </div>
+                <div id="vocab-list"></div>
+            </div>
+        </div>
+
+        <!-- ===================== PROGRESS VIEW ===================== -->
+        <div id="progress-view">
+            <h2 class="prog-title">Your Progress 🌟</h2>
+            <p class="prog-sub">Keep reading and practicing to earn more points!</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top" style="background:var(--yellow)"></div>
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-val" id="ps-score">0</div>
+                    <div class="stat-lbl">Total Points</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top" style="background:var(--blue)"></div>
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-val" id="ps-pages">0</div>
+                    <div class="stat-lbl">Pages Read</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top" style="background:var(--pink)"></div>
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-val" id="ps-correct">0</div>
+                    <div class="stat-lbl">Correct Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top" style="background:#22c55e"></div>
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-val" id="ps-words">0</div>
+                    <div class="stat-lbl">Words Saved</div>
+                </div>
+            </div>
+            <div class="prog-bar-wrap">
+                <div class="prog-bar-label">Story Progress</div>
+                <div class="prog-bar-track">
+                    <div class="prog-bar-fill" id="prog-fill" style="width:0%"></div>
+                </div>
+                <div class="prog-bar-pct" id="prog-pct">0% complete</div>
+            </div>
+            <div class="sec-title">Saved Vocabulary</div>
+            <div class="words-grid" id="prog-words">
+                <div style="color:var(--muted);font-size:0.9rem;grid-column:span 3">No words saved yet. Tap words in the
+                    story!</div>
+            </div>
+            <div class="sec-title">Achievements</div>
+            <div class="ach-grid">
+                <div class="ach" id="ach-firstword">
+                    <div class="ach-icon">🌱</div>
+                    <div>
+                        <div class="ach-name">First Word</div>
+                        <div class="ach-desc">Save your first word</div>
+                    </div>
+                </div>
+                <div class="ach" id="ach-reader">
+                    <div class="ach-icon">📚</div>
+                    <div>
+                        <div class="ach-name">Bookworm</div>
+                        <div class="ach-desc">Read all 4 chapters</div>
+                    </div>
+                </div>
+                <div class="ach" id="ach-quiz">
+                    <div class="ach-icon">🧠</div>
+                    <div>
+                        <div class="ach-name">Quiz Star</div>
+                        <div class="ach-desc">Answer 5 questions right</div>
+                    </div>
+                </div>
+                <div class="ach" id="ach-speaker">
+                    <div class="ach-icon">🎤</div>
+                    <div>
+                        <div class="ach-name">Speaker</div>
+                        <div class="ach-desc">Record your voice 3 times</div>
+                    </div>
+                </div>
+                <div class="ach" id="ach-100">
+                    <div class="ach-icon">🏆</div>
+                    <div>
+                        <div class="ach-name">100 Points!</div>
+                        <div class="ach-desc">Reach 100 total points</div>
+                    </div>
+                </div>
+                <div class="ach" id="ach-vocab">
+                    <div class="ach-icon">💎</div>
+                    <div>
+                        <div class="ach-name">Vocabulary Pro</div>
+                        <div class="ach-desc">Save 8 or more words</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- .app -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
